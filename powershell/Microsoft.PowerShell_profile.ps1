@@ -17,10 +17,16 @@ elseif ($IsLinux) {
 # Install-Module Pscx -Scope CurrentUser (-AllowClobber)
 # Import-VisualStudioVars -- Make visual studi variables available in session (cmake etc)
 
-Import-Module PSReadLine 
-Import-Module Terminal-Icons 
 Import-Module PSfzf 
-Import-Module posh-git 
+
+# posh-git costs ~350 ms to import; defer it to the first git tab completion.
+Register-ArgumentCompleter -Native -CommandName git -ScriptBlock {
+    param($wordToComplete, $commandAst, $cursorPosition)
+    Import-Module posh-git -Global
+    # Expand-GitCommand expects the trailing space PowerShell strips from "git checkout <tab>".
+    $padLength = $cursorPosition - $commandAst.Extent.StartOffset
+    Expand-GitCommand $commandAst.ToString().PadRight($padLength, ' ').Substring(0, $padLength)
+}
 
 $env:POSH_GIT_ENABLED = $true
 #$GitPromptSettings.EnableFileStatus = $false # when oh-my-posh uses posh-git
@@ -77,6 +83,8 @@ $env:FZF_ALT_C_COMMAND = 'fd --type d . --color=never --hidden'
 
 # Alias
 Set-Alias vim nvim
+function ls { eza --icons @args }
+Remove-Item Alias:ls -ErrorAction SilentlyContinue
 if ($IsWindows) {
     Set-Alias htop ntop
 }

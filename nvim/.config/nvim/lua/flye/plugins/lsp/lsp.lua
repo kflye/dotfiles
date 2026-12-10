@@ -28,7 +28,7 @@ local nmap = function(keys, func, desc, bufnr)
     end
 
     vim.keymap.set('n', keys, func, {
-        buffer = bufnr,
+        buf = bufnr,
         noremap = true,
         silent = true,
         desc = desc
@@ -45,7 +45,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
         local bufnr = event.buf
 
         vim.keymap.set({ 'n', 'i' }, '<C-s>', vim.lsp.buf.signature_help,
-            { desc = 'LSP: Signature Documentation', buffer = bufnr, noremap = true, silent = true })
+            { desc = 'LSP: Signature Documentation', buf = bufnr, noremap = true, silent = true })
 
         -- nmap('<leader>sds', require('fzf-lua').lsp_document_symbols, '[S]earch [D]ocument [S]ymbols', bufnr)
         -- nmap('<leader>sdS', require('fzf-lua').lsp_workspace_symbols, '[S]earch [W]orkspace [S]ymbols', bufnr)

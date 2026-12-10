@@ -72,6 +72,7 @@ vim.g.mapleader = " "
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 vim.g.netrw_bufsettings = "noma nomod nu nobl nowrap ro rnu"
+vim.g.loaded_nvim_dir_plugin = 1
 
 local this_os = vim.uv.os_uname().sysname
 

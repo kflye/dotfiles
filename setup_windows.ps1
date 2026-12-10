@@ -64,6 +64,7 @@ scoop install main/delta
 scoop install main/less
 scoop install main/tree-sitter
 scoop install main/uv
+scoop install main/eza
 
 scoop install main/neovim
 scoop install main/dark
