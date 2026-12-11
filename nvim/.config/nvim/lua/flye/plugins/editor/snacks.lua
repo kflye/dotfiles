@@ -78,6 +78,13 @@ return {
     init = function()
         vim.notify = require("snacks.notifier").notify
 
+        -- Snacks greys out untracked entries (and collapsed folders containing them); neo-tree doesn't.
+        local function untracked_hl()
+            vim.api.nvim_set_hl(0, "SnacksPickerGitStatusUntracked", { fg = require("snacks.util").color("Normal") })
+        end
+        untracked_hl()
+        vim.api.nvim_create_autocmd("ColorScheme", { callback = untracked_hl })
+
         ---@type table<number, {token:lsp.ProgressToken, msg:string, done:boolean}[]>
         local progress = vim.defaulttable()
         vim.api.nvim_create_autocmd("LspProgress", {
@@ -127,7 +134,14 @@ return {
         picker = {
             sources = {
                 files = { ignored = false, hidden = true },
-                explorer = { ignored = false, hidden = true, auto_close = false }, -- set auto_close = true to close explorer after opening a file
+                explorer = {
+                    ignored = true,
+                    hidden = true,
+                    exclude = { '.git', 'node_modules' },
+                    auto_close = false, -- set auto_close = true to close explorer after opening a file
+                    -- Snacks greys out dotfiles; neo-tree draws them normally.
+                    transform = function(item) item.hidden = nil end,
+                },
                 grep = { ignored = false, hidden = true },
                 grep_word = { ignored = false, hidden = true },
                 grep_buffers = { ignored = false, hidden = true },

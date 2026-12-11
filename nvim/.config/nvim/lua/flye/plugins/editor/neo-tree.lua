@@ -2,7 +2,7 @@ return {
     -- TODO: Harpoon integration https://github.com/nvim-neo-tree/neo-tree.nvim/wiki/Recipes#harpoon-indexequire("neo-tree")
     {
         'nvim-neo-tree/neo-tree.nvim',
-        enabled = true,
+        enabled = false,
         lazy = false,
         branch = 'v3.x',
         dependencies = { "nvim-lua/plenary.nvim", "echasnovski/mini.icons", "MunifTanjim/nui.nvim" },
