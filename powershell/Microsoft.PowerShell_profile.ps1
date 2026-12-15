@@ -37,7 +37,9 @@ function Invoke-Starship-PreCommand {
     $host.ui.Write("`e]0; $f `a")
 }
 
-Invoke-Expression (&starship init powershell) 
+if ($Host.UI.SupportsVirtualTerminal) {
+    Invoke-Expression (&starship init powershell)
+}
 
 Invoke-Expression (& {
         $hook = if ($PSVersionTable.PSVersion.Major -lt 6) {
